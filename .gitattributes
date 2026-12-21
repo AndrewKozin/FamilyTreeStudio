@@ -1,0 +1,20 @@
+# Line endings: LF в репозитории, CRLF в рабочей копии (проект ориентирован на Windows).
+* text=auto eol=crlf
+
+# Исходники, документация и данные — текст
+*.py   text eol=crlf
+*.md   text eol=crlf
+*.txt  text eol=crlf
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf
+*.json text eol=crlf
+*.ts   text eol=crlf
+*.svg  text eol=crlf
+*.ged  text eol=crlf
+
+# Бинарные файлы
+*.qm   binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary

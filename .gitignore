@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Application data / scratch
+var/
+*.log
+
+# Secrets — никогда не коммитить
+Secret.txt
+*.secret
+secrets/
+
+# GEDCOM: любые семейные файлы — только локально.
+# В репозиторий попадает единственная синтетическая фикстура.
+*.ged
+!tests/fixtures/mini.ged
+*.ged.bak-*
+*.autosave.ged
+*.ged.bak
+backups/
+
+# Личные заметки и локальные архивы фото
+Тарифы.md
+Недочеты*
+myheritage/
+
+# IDE
+.idea/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Local clones of reference libraries (kept for research only)
+gedcompy/

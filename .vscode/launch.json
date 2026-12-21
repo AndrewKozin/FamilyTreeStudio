@@ -1,0 +1,64 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FTS: GUI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "familytree_studio",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\src"
+            },
+            "args": [
+                "${workspaceFolder}\\tests\\fixtures\\mini.ged"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "FTS: CLI stats",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "familytree_studio.cli",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\src"
+            },
+            "args": [
+                "stats",
+                "${workspaceFolder}\\tests\\fixtures\\mini.ged"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "FTS: CLI validate",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "familytree_studio.cli",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\src"
+            },
+            "args": [
+                "validate",
+                "${workspaceFolder}\\tests\\fixtures\\mini.ged"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "FTS: unittest",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "discover",
+                "-s",
+                "tests",
+                "-v"
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+# Runtime dependencies for FamilyTree Studio (FamilyTree desktop GEDCOM studio)
+# Install (activated environment):
+#   python -m pip install -r requirements.txt
+# Estimated time: ~3-6 min, ~250 MB (mostly PySide6 wheels).
+fastgedcom>=1.2.0
+PySide6>=6.8
+platformdirs>=4.2

@@ -1,0 +1,11 @@
+# Development dependencies for FamilyTree Studio
+-r requirements.txt
+
+# Test runner (tests also run with stdlib unittest)
+pytest>=8.0
+
+# Independent GEDCOM parser, used only to cross-check our own reader
+ged4py>=0.5.5
+
+# Packaging (phase 5)
+# pyinstaller>=6.6

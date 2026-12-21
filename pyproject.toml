@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "familytree_studio"
+version = "0.4.0"
+description = "Desktop GEDCOM studio: fast browsing, safe editing and a good-looking family graph"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "FamilyTree project" }]
+keywords = ["gedcom", "genealogy", "family-tree", "qt", "pyside6"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Sociology :: Genealogy",
+]
+dependencies = [
+  "fastgedcom>=1.2.0",
+  "PySide6>=6.8",
+  "platformdirs>=4.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/AndrewKozin/FamilyTreeStudio"
+Source = "https://github.com/AndrewKozin/FamilyTreeStudio"
+Issues = "https://github.com/AndrewKozin/FamilyTreeStudio/issues"
+Changelog = "https://github.com/AndrewKozin/FamilyTreeStudio/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ged4py>=0.5.5",
+]
+ansel = ["fastgedcom[ansel]"]
+build = ["pyinstaller>=6.6"]
+
+[project.scripts]
+familytree-studio = "familytree_studio.app:main"
+fts-cli = "familytree_studio.cli:main"
+
+[project.gui-scripts]
+fts-gui = "familytree_studio.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

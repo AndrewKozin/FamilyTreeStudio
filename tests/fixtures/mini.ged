@@ -1,0 +1,105 @@
+0 HEAD
+1 SOUR fts-tests
+2 NAME familytree-studio synthetic fixture
+2 VERS 0.1.0
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 LANG Russian
+1 DATE 12 DEC 2026
+0 @I1@ INDI
+1 NAME Иван /Тестов/
+2 GIVN Иван
+2 SURN Тестов
+1 SEX M
+1 BIRT
+2 DATE 8 JUL 1967
+2 PLAC Москва, Россия
+1 FAMS @F1@
+1 FAMC @F2@
+1 RIN MH:I1
+1 _UID 11111111-1111-1111-1111-111111111111
+1 NOTE Первая строка заметки
+2 CONT Вторая строка заметки
+0 @I2@ INDI
+1 NAME Мария /Тестова/
+2 GIVN Мария
+2 SURN Тестова
+1 SEX F
+1 BIRT
+2 DATE ABT 1970
+2 PLAC Тверь
+1 FAMS @F1@
+1 FAMC @F3@
+0 @I3@ INDI
+1 NAME Пётр /Тестов/
+2 GIVN Пётр
+2 SURN Тестов
+1 SEX M
+1 BIRT
+2 DATE 12 FEB 1993
+1 FAMC @F1@
+1 FAMS @F4@
+0 @I4@ INDI
+1 NAME Анна /Тестова/
+2 GIVN Анна
+2 SURN Тестова
+1 SEX F
+1 BIRT
+2 DATE 5 MAR 1995
+1 FAMC @F1@
+0 @I5@ INDI
+1 NAME Сергей /Тестов/
+2 GIVN Сергей
+2 SURN Тестов
+1 SEX M
+1 BIRT
+2 DATE BEF 1945
+1 DEAT
+2 DATE 1999
+1 FAMS @F2@
+0 @I6@ INDI
+1 NAME Ольга /Тестова/
+2 GIVN Ольга
+2 SURN Тестова
+1 SEX F
+1 BIRT
+2 DATE 1946
+1 FAMS @F2@
+0 @I7@ INDI
+1 NAME Без Имени
+1 SEX U
+1 OBJE
+2 FORM jpg
+2 FILE https://example.com/media/photo_i7.jpg
+2 _PHOTO_RIN MH:P777777
+0 @I8@ INDI
+1 NAME Дмитрий /Тестов/
+1 SEX M
+1 BIRT
+2 DATE 1 JAN 2020
+1 FAMC @F4@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 MARR
+2 DATE 12 FEB 1993
+2 PLAC Тверь
+0 @F2@ FAM
+1 HUSB @I5@
+1 WIFE @I6@
+1 CHIL @I1@
+0 @F3@ FAM
+1 CHIL @I2@
+0 @F4@ FAM
+1 HUSB @I3@
+1 CHIL @I8@
+0 @N1@ NOTE
+1 TITL Общая заметка
+1 _UID 22222222-2222-2222-2222-222222222222
+0 @A1@ ALBUM
+1 TITL Нестандартная запись MyHeritage
+0 TRLR
