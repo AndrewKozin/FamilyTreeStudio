@@ -22,6 +22,9 @@ from familytree_studio.ui.theme import DARK, LIGHT, palette_for, stylesheet  # n
 
 
 class NameTests(unittest.TestCase):
+    def test_surname_only(self) -> None:
+        self.assertEqual(parse_name("/Иванов/").display, "Иванов")
+
     def test_split_standard(self) -> None:
         self.assertEqual(split_name_payload("Андрей /Тестов/"), ("Андрей", "Тестов", ""))
 

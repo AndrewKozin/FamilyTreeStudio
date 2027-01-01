@@ -98,6 +98,14 @@ class RepairTests(unittest.TestCase):
         repairs = [repair for repair in plan_repairs(doc) if repair.key == "sex_from_role"]
         self.assertEqual([(repair.ref, repair.value) for repair in repairs], [("@I1@", "M")])
 
+    def test_family_with_marriage_is_preserved(self) -> None:
+        doc = self._from_text(self.source.replace("0 TRLR", "0 @F9@ FAM\n0 TRLR"))
+        repair = next(r for r in plan_repairs(doc) if r.key == "empty_family")
+        doc.set_event("@F9@", "MARR", date="1900")
+        self.assertNotIn(repair, plan_repairs(doc))
+        self.assertFalse(apply_repair(doc, repair))
+        self.assertEqual(doc.event_date("@F9@", "MARR"), "1900")
+
     def test_empty_family_is_planned(self) -> None:
         doc = self._from_text(self.source.replace("0 TRLR", "0 @F9@ FAM\n0 TRLR"))
         repairs = [repair for repair in plan_repairs(doc) if repair.key == "empty_family"]

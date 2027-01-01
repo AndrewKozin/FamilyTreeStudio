@@ -55,6 +55,13 @@ class DocumentTests(unittest.TestCase):
 
     # -- reading ----------------------------------------------------------
 
+    def test_new_records_skip_dangling_pointers(self) -> None:
+        self.doc.add_line(self.doc.record("@F1@"), "CHIL", "@I9@")
+        self.doc.add_line(self.doc.record("@I2@"), "FAMS", "@F5@")
+        spouse = self.doc.attach_spouse("@I1@", "Мария", sex="F")
+        self.assertNotEqual(spouse, "@I9@")
+        self.assertFalse(self.doc.exists("@F5@"))
+
     def test_counts(self) -> None:
         self.assertEqual(self.doc.individual_count, 8)
         self.assertEqual(self.doc.family_count, 4)
@@ -410,6 +417,14 @@ class AutosaveTests(unittest.TestCase):
 
     def test_path_naming(self) -> None:
         self.assertEqual(autosave_path(self.path), self.tmp / "mini.autosave.ged")
+
+    def test_undo_to_saved_state_clears_autosave(self) -> None:
+        with self.doc.edit():
+            self.doc.set_note("@I1@", "temporary")
+        copy = self.doc.autosave()
+        self.assertTrue(copy.exists())
+        self.assertTrue(self.doc.undo())
+        self.assertFalse(copy.exists())
 
     def test_autosave_writes_copy_without_saving(self) -> None:
         self._make_dirty()

@@ -181,12 +181,7 @@ def _plan_empty_families(document) -> list[Repair]:  # noqa: ANN001
     repairs: list[Repair] = []
     for family_ref in document.families():
         family = document.record(family_ref)
-        if family is None:
-            continue
-        if document.subs(family, "HUSB") or document.subs(family, "WIFE"):
-            continue
-        if document.subs(family, "CHIL"):
-            # Семья «только с детьми» законна; удаление потеряло бы их FAMC.
+        if family is None or family.sub_lines:
             continue
         repairs.append(
             Repair(
@@ -300,11 +295,7 @@ def _apply_empty_family(document, repair: Repair) -> bool:  # noqa: ANN001
     family = document.record(repair.ref)
     if family is None or family.payload != FAM:
         return False
-    if (
-        document.subs(family, "HUSB")
-        or document.subs(family, "WIFE")
-        or document.subs(family, "CHIL")
-    ):
+    if family.sub_lines:
         return False
     return document.delete_record(repair.ref)
 
