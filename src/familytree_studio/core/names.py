@@ -90,8 +90,8 @@ class PersonName:
     @property
     def display(self) -> str:
         """Human readable name, ``""`` when nothing is known."""
-        bits = [self.prefix, self.given or self.raw_name, self.extra, self.surname, self.suffix]
-        return " ".join(part for part in bits if part).strip()
+        bits = [self.prefix, self.given, self.extra, self.surname, self.suffix]
+        return " ".join(part for part in bits if part).strip() or self.raw_name
 
     @property
     def raw_name(self) -> str:

@@ -184,6 +184,7 @@ class GedcomDocument:
         self.warnings: list[str] = list(warnings)
         self.undo_limit = undo_limit
         self._links: FamilyLink | None = None
+        self._last_autosave: Path | None = None
         self._undo: list[_History] = []
         self._redo: list[_History] = []
         self._text_cache: str | None = None
@@ -539,6 +540,8 @@ class GedcomDocument:
         self._doc = document
         self.warnings = [_format_warning(w) for w in warnings]
         self._invalidate()
+        if self._last_autosave and self._last_autosave == self.autosave_path and not self.dirty:
+            self.clear_autosave()
 
     # ------------------------------------------------------------- mutation
 
@@ -558,6 +561,10 @@ class GedcomDocument:
                 body = ref[1:-1]
                 if body.startswith(prefix) and body[len(prefix) :].isdigit():
                     highest = max(highest, int(body[len(prefix) :]))
+        # A dangling pointer must not silently acquire a new target.
+        reserved = {path[-1].payload for path in self.lines() if path[-1].payload.startswith(f"@{prefix}")}
+        while f"@{prefix}{highest + 1}@" in reserved:
+            highest += 1
         return f"@{prefix}{highest + 1}@"
 
     def _ensure_sub(self, parent: TrueLine, tag: str) -> TrueLine:
@@ -958,6 +965,7 @@ class GedcomDocument:
         if target is None:
             return None
         self._write(target)
+        self._last_autosave = target
         return target
 
     def clear_autosave(self) -> bool:
