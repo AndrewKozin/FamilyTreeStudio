@@ -45,7 +45,7 @@ from ..core.media import (
     local_media_dirs,
     person_photos,
 )
-from ..core.names import normalize_for_search
+from ..core.names import normalize_for_search, split_name_payload
 from ..core.validation import Issue, validate
 from ..core.viewmodel import GraphModel, build_cards
 from ..i18n import install_translator, normalize_language
@@ -1127,7 +1127,12 @@ class MainWindow(QMainWindow):
             return
         try:
             with self.document.edit("Правка персоны"):
-                self.document.set_name(ref, payload.get("given", ""), payload.get("surname", ""))
+                name = self.document.name_of(ref)
+                given = payload.get("given", name.given)
+                surname = payload.get("surname", name.surname)
+                if (given, surname) != (name.given, name.surname):
+                    _, _, extra = split_name_payload(name.raw)
+                    self.document.set_name(ref, given, surname, extra)
                 self.document.set_sex(ref, payload.get("sex", ""))
                 self.document.set_event(
                     ref,
