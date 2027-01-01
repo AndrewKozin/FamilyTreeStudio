@@ -78,6 +78,19 @@ class UiSmokeTests(unittest.TestCase):
         self.assertGreater(self.window.graph.card_count, 0)
         self.assertEqual(self.window.graph.edge_count + 1, self.window.graph.card_count)
 
+    def test_panel_preserves_patronymic(self) -> None:
+        self._open_fixture()
+        doc = self.window.document
+        doc.set_name("@I1@", "Иван", "Тестов", "Иванович")
+        self.window._refresh_all()
+        panel = self.window.person_panel
+        panel.notes.setPlainText("Заметка")
+        panel._on_apply()
+        self.assertEqual(doc.name_of("@I1@").raw, "Иван /Тестов/ Иванович")
+        panel.surname.setText("Петров")
+        panel._on_apply()
+        self.assertEqual(doc.name_of("@I1@").raw, "Иван /Петров/ Иванович")
+
     def test_person_panel_is_bound(self) -> None:
         self._open_fixture()
         self.assertEqual(self.window.person_panel.current_ref(), self.window.focus_ref)
